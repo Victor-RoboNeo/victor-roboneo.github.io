@@ -1,0 +1,88 @@
+{
+  "citedby": 190,
+  "updated": "2026-12-04T10:57:00+08:00",
+  "publications": {
+    "KIMeOUYAAAAJ:u-x6o8ySG0sC": {
+      "author_pub_id": "KIMeOUYAAAAJ:u-x6o8ySG0sC",
+      "num_citations": 113,
+      "bib": {
+        "title": "QUAR-VLA: Vision-Language-Action Model for Quadruped Robots"
+      }
+    },
+    "KIMeOUYAAAAJ:qjMakFHDy7sC": {
+      "author_pub_id": "KIMeOUYAAAAJ:qjMakFHDy7sC",
+      "num_citations": 17,
+      "bib": {
+        "title": "Modality Gap-Driven Subspace Alignment Training Paradigm For Multimodal Large Language Models"
+      }
+    },
+    "KIMeOUYAAAAJ:9yKSN-GCB0IC": {
+      "author_pub_id": "KIMeOUYAAAAJ:9yKSN-GCB0IC",
+      "num_citations": 13,
+      "bib": {
+        "title": "QUART-Online: Latency-Free Large Multimodal Language Model for Quadruped Robot Learning"
+      }
+    },
+    "KIMeOUYAAAAJ:W7OEmFMy1HYC": {
+      "author_pub_id": "KIMeOUYAAAAJ:W7OEmFMy1HYC",
+      "num_citations": 18,
+      "bib": {
+        "title": "ω-0: A Latent Predictive World Action Model for Concurrent Humanoid Loco-Manipulation"
+      }
+    },
+    "KIMeOUYAAAAJ:2osOgNQ5qMEC": {
+      "author_pub_id": "KIMeOUYAAAAJ:2osOgNQ5qMEC",
+      "num_citations": 11,
+      "bib": {
+        "title": "Unicorn: Text-only data synthesis for vision language model training"
+      }
+    },
+    "KIMeOUYAAAAJ:IjCSPb-OGe4C": {
+      "author_pub_id": "KIMeOUYAAAAJ:IjCSPb-OGe4C",
+      "num_citations": 10,
+      "bib": {
+        "title": "Beyond Viewpoint Generalization: What Multi-View Demonstrations Offer and How to Synthesize Them for Robot Manipulation?"
+      }
+    },
+    "KIMeOUYAAAAJ:Y0pCki6q_DkC": {
+      "author_pub_id": "KIMeOUYAAAAJ:Y0pCki6q_DkC",
+      "num_citations": 7,
+      "bib": {
+        "title": "DreamTrajectory: Trajectory-Guided Action Generation with World Model Alignment for Mobile Manipulation"
+      }
+    },
+    "KIMeOUYAAAAJ:UeHWp8X0CEIC": {
+      "author_pub_id": "KIMeOUYAAAAJ:UeHWp8X0CEIC",
+      "num_citations": 0,
+      "bib": {
+        "title": "Rule-VLN: Bridging Perception and Compliance via Semantic Reasoning and Geometric Rectification"
+      }
+    },
+    "KIMeOUYAAAAJ:YsMSGLbcyi4C": {
+      "author_pub_id": "KIMeOUYAAAAJ:YsMSGLbcyi4C",
+      "num_citations": 1,
+      "bib": {
+        "title": "ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware"
+      }
+    },
+    "KIMeOUYAAAAJ:eQOLeE2rZwMC": {
+      "author_pub_id": "KIMeOUYAAAAJ:eQOLeE2rZwMC",
+      "num_citations": 0,
+      "bib": {
+        "title": "Tacinf: A Unified Tactile Infrastructure for Robot Manipulation"
+      }
+    }
+  },
+  "citedby5y": 190,
+  "hindex": 7,
+  "hindex5y": 7,
+  "i10index": 6,
+  "i10index5y": 6,
+  "since_year": 2021,
+  "cites_per_year": {
+    "2023": 1,
+    "2024": 9,
+    "2025": 56,
+    "2026": 122
+  }
+}

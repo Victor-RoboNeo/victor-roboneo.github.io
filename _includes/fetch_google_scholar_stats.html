@@ -1,0 +1,86 @@
+<script>
+    $(document).ready(function () {
+        var localGsDataUrl = "{{ '/google-scholar-stats/gs_data.json' | relative_url }}";
+        {% assign scholar_repo = site.repository | strip %}
+        {% if scholar_repo.size > 0 %}
+        {% if site.google_scholar_stats_use_cdn %}
+        var gsDataUrl = "https://cdn.jsdelivr.net/gh/{{ scholar_repo }}@google-scholar-stats/gs_data.json";
+        {% else %}
+        var gsDataUrl = "https://raw.githubusercontent.com/{{ scholar_repo }}/google-scholar-stats/gs_data.json";
+        {% endif %}
+        {% else %}
+        var gsDataUrl = localGsDataUrl;
+        {% endif %}
+
+        function setScholarText(root, selector, value) {
+            if (value === undefined || value === null || value === "") {
+                return;
+            }
+            Array.prototype.forEach.call(root.querySelectorAll(selector), function (element) {
+                element.textContent = value;
+            });
+        }
+
+        function renderScholarPanel(root, data) {
+            root.hidden = false;
+            setScholarText(root, ".scholar-citedby", data["citedby"]);
+            setScholarText(root, ".scholar-citedby5y", data["citedby5y"]);
+            setScholarText(root, ".scholar-hindex", data["hindex"]);
+            setScholarText(root, ".scholar-hindex5y", data["hindex5y"]);
+            setScholarText(root, ".scholar-i10index", data["i10index"]);
+            setScholarText(root, ".scholar-i10index5y", data["i10index5y"]);
+            if (data["since_year"]) {
+                setScholarText(root, ".scholar-since-year", data["since_year"]);
+            }
+
+            var chart = root.querySelector(".scholar-chart");
+            var yearly = data["cites_per_year"] || {};
+            var years = Object.keys(yearly).sort();
+            if (!chart || !years.length) {
+                return;
+            }
+            var maxCitations = years.reduce(function (max, year) {
+                return Math.max(max, Number(yearly[year]) || 0);
+            }, 0);
+            chart.textContent = "";
+            years.forEach(function (year, index) {
+                var count = Number(yearly[year]) || 0;
+                var column = document.createElement("div");
+                column.className = "scholar-bar";
+                var value = document.createElement("span");
+                value.className = "scholar-bar-value";
+                value.textContent = count;
+                var rect = document.createElement("span");
+                rect.className = "scholar-bar-rect" + (index === years.length - 1 ? " is-latest" : "");
+                rect.style.height = Math.max(4, Math.round((count / Math.max(maxCitations, 1)) * 56)) + "px";
+                var label = document.createElement("span");
+                label.className = "scholar-bar-year";
+                label.textContent = year;
+                column.appendChild(value);
+                column.appendChild(rect);
+                column.appendChild(label);
+                chart.appendChild(column);
+            });
+        }
+
+        function applyScholarStats(data) {
+            Array.prototype.forEach.call(document.getElementsByClassName("scholar-stats"), function (element) {
+                renderScholarPanel(element, data);
+            });
+            Array.prototype.forEach.call(document.getElementsByClassName("show_paper_citations"), function (element) {
+                var paperId = element.getAttribute("data");
+                var publication = data["publications"] && data["publications"][paperId];
+                if (!publication || publication["num_citations"] === undefined || publication["num_citations"] === null) {
+                    return;
+                }
+                element.textContent = "| Citations: " + publication["num_citations"];
+            });
+        }
+
+        $.getJSON(gsDataUrl, applyScholarStats).fail(function () {
+            if (gsDataUrl !== localGsDataUrl) {
+                $.getJSON(localGsDataUrl, applyScholarStats);
+            }
+        });
+    });
+</script>

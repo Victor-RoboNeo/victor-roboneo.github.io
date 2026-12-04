@@ -1,0 +1,16 @@
+# main links
+main:
+  - title: "about"
+    url: "/#about-me"
+
+  - title: "news"
+    url: "/#news"
+
+  - title: "Education"
+    url: "/#education"
+
+  - title: "Research Experience"
+    url: "/#research-experience"
+
+  - title: "publications"
+    url: "/#publications"
