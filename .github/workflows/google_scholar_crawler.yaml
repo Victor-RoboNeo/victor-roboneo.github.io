@@ -2,8 +2,6 @@ name: Get Citation Data
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * *"
   push:
     paths:
       - ".github/workflows/google_scholar_crawler.yaml"
@@ -11,7 +9,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ubuntu runners are blocked by Google Scholar with HTTP 403.
+    runs-on: macos-latest
     permissions:
       contents: write
     steps:
