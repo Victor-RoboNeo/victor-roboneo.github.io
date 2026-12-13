@@ -4,6 +4,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 8 * * *"
+  push:
+    paths:
+      - ".github/workflows/google_scholar_crawler.yaml"
+      - "google_scholar_crawler/**"
 
 jobs:
   build:
@@ -12,21 +16,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Install Reqs
+      - name: Fetch Google Scholar stats
+        working-directory: google_scholar_crawler
+        run: python3 main.py
+        env:
+          GOOGLE_SCHOLAR_ID: KIMeOUYAAAAJ
+      - name: Publish stats branch
+        working-directory: google_scholar_crawler/results
         run: |
-          sudo apt-get install python3-setuptools
-      - name: Run
-        run: |
-          cd ./google_scholar_crawler
-          pip3 install -r requirements.txt
-          python3 main.py
-          cd ./results
           git init
           git config --local user.name "${GITHUB_ACTOR}"
           git config --local user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-          git add *.json
+          git add gs_data.json gs_data_shieldsio.json
           git commit -m "Updated Citation Data"
-          git push "${remote_repo}" HEAD:google-scholar-stats --force
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:google-scholar-stats
         env:
-          GOOGLE_SCHOLAR_ID: KIMeOUYAAAAJ
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
